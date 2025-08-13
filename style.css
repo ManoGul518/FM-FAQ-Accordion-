@@ -1,0 +1,137 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --white-clr: #fff;
+    --light-purple: #f9f0ff;
+    --md-purple: #8c6991;
+    --dark-purple: #2f1533;
+    --para-size: 16px;
+    --body-font: 'Work Sans';
+}
+
+body {
+    position: relative;
+    background-color: var(--light-purple);
+    min-height: 100dvh;
+    font-family: var(--body-font);
+    font-size: var(--para-size);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 40%;
+    background: url('./images/background-pattern-desktop.svg') no-repeat;
+    background-size: cover;
+    z-index: -1;
+}
+
+.faq-container {
+    position: relative;
+    z-index: 1;
+    background-color: var(--white-clr);
+    border-radius: 10px;
+    box-shadow: 0px 5px 20px 5px rgba(0, 0, 0, 0.1);
+    padding: 2rem 2.5rem;
+    width: 40vw;
+    max-width: 600px;
+    height: fit-content;
+}
+
+.faq-container h1 {
+    font-size: calc(var(--para-size) * 2.5);
+    margin-bottom: 1.5rem;
+}
+
+.faq-container h1 span {
+    display: inline-block;
+    margin-right: 20px;
+    vertical-align: middle;
+}
+
+.faq {
+    margin: 20px 0;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.faq:last-child {
+    border-bottom: none;
+}
+
+.faq .ques-cont {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.ques-cont .question {
+    font-size: clamp(var(--para-size), 1.5vw, var(--para-size) * 1.2);
+    font-weight: 700;
+}
+
+.ques-cont button {
+    flex: 0 0 25px;
+    height: 25px;
+    margin-left: 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.ques-cont button img {
+    width: 100%;
+    height: 100%;
+}
+
+.faq-container .answer {
+    display: none;
+    color: #444444;
+    padding-bottom: 20px;
+    margin: 10px 0 15px;
+}
+
+.faq-container .answer.active {
+    display: block;
+}
+
+@media (max-width: 990px) {
+    .faq-container {
+        width: 70%;
+    }
+}
+
+@media (max-width: 500px) {
+    .bg {
+        width: 100%;
+        background: url(./images/background-pattern-mobile.svg) no-repeat;
+        background-size: cover;
+    }
+    .faq-container {
+        width: 90%;
+    }
+}
+
+.attribution {
+    font-size: 12px;
+    color: #333;
+    margin-top: 20px;
+}
+
+.attribution a {
+    color: #2e51cf;
+}
